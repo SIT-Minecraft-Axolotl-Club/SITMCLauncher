@@ -1,6 +1,621 @@
 {
-  "updated_at": "2026-09-13T21:17:55.000Z",
+  "updated_at": "2026-12-01T08:05:56.635Z",
   "announcements": [
+    {
+      "id": "launcher-2.3.0",
+      "version": "2.3.0",
+      "publishedAt": "2026-12-01",
+      "title": {
+        "en-US": "SITMC Launcher 2.3.0",
+        "zh-CN": "SITMC 启动器 2.3.0"
+      },
+      "changes": {
+        "added": [
+          {
+            "en-US": "You can upload your own cape now. The skins page has an Add cape card: drop in a PNG or pick one, check the back of the model in 3D, give it a name, and it is saved to the society skins site together with the skin in one go.",
+            "zh-CN": "现在可以自己上传披风。皮肤页新增「添加披风」卡片：拖入或选择 PNG，在 3D 模型背面确认效果、填个名字，它会和皮肤一起一次提交到社团皮肤站。"
+          },
+          {
+            "en-US": "Capes larger than the skin site allows are scaled down automatically and retried, using the size the site reports.",
+            "zh-CN": "披风超过皮肤站允许的尺寸时会按站点上报的上限自动等比缩小后重试，不再直接失败。"
+          },
+          {
+            "en-US": "Settings > Game and data can scan and clear the server resource pack cache left behind by older versions. Each server keeps its newest pack, and a running instance is never touched.",
+            "zh-CN": "「设置 → 游戏与数据」可以扫描并清理旧版本残留的服务器资源包缓存：每个服务器保留最新的一份，运行中的实例一律跳过。"
+          },
+          {
+            "en-US": "A short \"is running\" notice appears for two seconds once the game window is up, so you can tell the button worked.",
+            "zh-CN": "游戏拉起后右下角会显示两秒的「已在运行」提示，点完不用再猜有没有生效。"
+          }
+        ],
+        "changed": [
+          {
+            "en-US": "Starting a game locks the button everywhere at once: home, recent projects, the instance library, instance details, quick join, the calendar and friend sites all read the same state.",
+            "zh-CN": "运行状态下所有入口一起锁定：首页、最近项目、实例库、实例详情、快速加入、日历和友站现在读同一份运行状态。"
+          },
+          {
+            "en-US": "Download notifications only list the current batch instead of replaying the whole history.",
+            "zh-CN": "下载通知只显示当前这一批，不再把历史记录全部翻出来。"
+          },
+          {
+            "en-US": "The launcher ships with Simplified Chinese and English only. Anyone who had another language selected falls back automatically, and Minecraft's own language setting is untouched.",
+            "zh-CN": "启动器只保留简体中文与英文两套语言包；之前选过其他语言的配置会自动回落到中/英，游戏内语言设置不受影响。"
+          },
+          {
+            "en-US": "Settings are grouped into Appearance and language / Game and data.",
+            "zh-CN": "设置分组整理为「外观与语言」和「游戏与数据」。"
+          }
+        ],
+        "removed": [
+          {
+            "en-US": "The Labs tools, the embedded Blockbench skin editor, multiplayer rooms, server management, the upstream content catalogue and AI settings are gone: the launcher now only manages society instances and skins.",
+            "zh-CN": "移除了 Labs 工具、内嵌 Blockbench 皮肤编辑器、多人房间、开服管理、上游内容市场和 AI 设置——启动器现在只负责社团实例与皮肤。"
+          },
+          {
+            "en-US": "Usage reporting, Discord activity, the first-run privacy prompt and the guided tour were removed. Existing settings and database fields are kept as they were.",
+            "zh-CN": "去掉了统计上报、Discord 活动展示、首次启动隐私弹窗和新手引导；原有设置项与数据库字段保持不变。"
+          }
+        ],
+        "fixed": [
+          {
+            "en-US": "Retrying a modpack download that was interrupted, or that failed because a file was in use, no longer leaves a second \"(1)\" instance behind.",
+            "zh-CN": "被中断、或因文件被占用而失败的整合包，重试后不会再留下一个带「(1)」的重复实例。"
+          },
+          {
+            "en-US": "An older server pack can no longer be downloaded again after the server published a newer version. That used to install a duplicate instance next to the current one.",
+            "zh-CN": "服务器发布新版本后，旧版本的下载记录不能再重试，避免在当前实例旁边又装一份重复的。"
+          },
+          {
+            "en-US": "Quitting the game on Windows no longer reports a crash. An exit code of 0 does not count as a crash, crash reports from earlier runs are ignored, and an unexpanded ${quickPlayPath} placeholder is no longer mistaken for a mod error.",
+            "zh-CN": "Windows 上正常退游不再被误报为崩溃：退出码 0 不算崩溃，上一轮的崩溃报告会被忽略，未展开的 ${quickPlayPath} 占位符也不会再被当成模组报错。"
+          },
+          {
+            "en-US": "The character in the skin preview keeps a steady size when you flip between front and back, and the top-bar avatar updates right away after a skin change.",
+            "zh-CN": "切换正/背面时皮肤预览里的人物不再忽大忽小；换完皮肤后顶栏头像立即刷新。"
+          },
+          {
+            "en-US": "Uploading a large cape PNG used to do nothing. Oversized images are handled now.",
+            "zh-CN": "上传较大的披风 PNG 之前点了没反应，现在可以正常处理。"
+          },
+          {
+            "en-US": "Clicking a modpack name in recent projects opened a blank page. Those links are gone, and an unknown address now returns to the home page instead of leaving an empty window.",
+            "zh-CN": "点「最近项目」里的整合包名会打开空白页；这些链接已去掉，未知地址现在会回到首页，而不是留一个空白窗口。"
+          },
+          {
+            "en-US": "The Worlds page was missing its English text, and the resource pack and shader sync permissions were incomplete.",
+            "zh-CN": "世界页面缺少英文文案；资源包与光影同步的权限也不完整，均已补齐。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "launcher-2.2.4",
+      "version": "2.2.4",
+      "publishedAt": "2026-11-02",
+      "title": {
+        "en-US": "SITMC Launcher 2.2.4",
+        "zh-CN": "SITMC 启动器 2.2.4"
+      },
+      "changes": {
+        "fixed": [
+          {
+            "en-US": "The new installer finished copying the files but could not start the launcher afterwards, and said so on its last screen. It now starts the launcher it just installed.",
+            "zh-CN": "新的安装程序在复制完文件后无法自动启动启动器，最后一屏会提示「安装完成但无法启动」。现在会自动启动它刚装好的启动器。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "launcher-2.2.3",
+      "version": "2.2.3",
+      "publishedAt": "2026-11-02",
+      "title": {
+        "en-US": "SITMC Launcher 2.2.3",
+        "zh-CN": "SITMC 启动器 2.2.3"
+      },
+      "changes": {
+        "added": [
+          {
+            "en-US": "Each instance now shows how many players are on the server it connects to, and the friend-site page shows it too. The count refreshes every minute, so you can tell whether anyone is around before starting the game.",
+            "zh-CN": "实例卡片现在会显示所连服务器的在线人数，友站页面同样支持。数字每分钟刷新一次，开局前就能看出服务器上有没有人。"
+          }
+        ],
+        "changed": [
+          {
+            "en-US": "Signing in now uses the society's own authlib-injector build, matching what the society servers expect from an external login.",
+            "zh-CN": "账号登录改用社团维护的 authlib-injector 版本，与社团服务器的外置登录保持一致。"
+          },
+          {
+            "en-US": "Installing and uninstalling now use the society's own window instead of the generic Windows wizard: it picks up the colours of the society site, and it asks where the game data should live as well as where the program goes.",
+            "zh-CN": "安装与卸载改为社团自己的界面，不再是系统默认的灰色向导：配色与社团官网一致，并且可以同时选择「程序安装位置」和「游戏数据目录」。"
+          }
+        ],
+        "fixed": [
+          {
+            "en-US": "A featured instance borrowed from a friend site could make the launcher reject the whole instance list, so every instance disappeared instead of the featured one appearing first. Featured entries now load and stay at the top.",
+            "zh-CN": "精选的友站实例曾导致启动器拒收整份实例清单——不是精选置顶，而是所有实例一起消失。现在精选实例能正常加载并排在最前面。"
+          },
+          {
+            "en-US": "An instance published without a modpack is now skipped on its own instead of failing the whole list.",
+            "zh-CN": "没有整合包的实例现在会单独跳过，不再连累整份清单。"
+          },
+          {
+            "en-US": "When the server left the port unspecified, the launcher treated it as 25565 and could connect to the wrong place. The address is now passed through as published.",
+            "zh-CN": "服务端未填写端口时，启动器会擅自当成 25565，可能连到错误的位置；现在按服务端下发的地址原样连接。"
+          },
+          {
+            "en-US": "The launcher re-downloads the instance list only when it changed, and waits instead of failing when the service asks it to slow down.",
+            "zh-CN": "实例清单现在只在内容变化时重新下载；被服务端限流时会等待后重试，而不是直接报错。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "launcher-2.2.1",
+      "version": "2.2.1",
+      "publishedAt": "2026-10-23",
+      "title": {
+        "en-US": "SITMC Launcher 2.2.1",
+        "zh-CN": "SITMC 启动器 2.2.1"
+      },
+      "changes": {
+        "changed": [
+          {
+            "en-US": "Release updates are fetched as soon as they are published, the same as beta builds. Turn \"Get updates as soon as they are available\" off in Settings > Updates to wait a day first.",
+            "zh-CN": "稳定版更新现在也会在发布后立即获取，与测试版一致。如果希望先等一天再收到更新，可以在「设置 → 更新」里关闭「发布后立即获取更新」。"
+          }
+        ],
+        "fixed": [
+          {
+            "en-US": "Installing the renamed launcher left no shortcut on the desktop or in the Start menu: the update installer skips shortcut creation. A shortcut is now created when the launcher was carried over from the previous name, and a shortcut you deleted yourself stays deleted.",
+            "zh-CN": "更换名称后的启动器安装完成后，桌面和开始菜单里没有快捷方式：更新所用的安装方式会跳过创建快捷方式。现在只要是从旧名称迁移过来的，就会补建缺少的快捷方式；你自己删掉的快捷方式不会被重新创建。"
+          },
+          {
+            "en-US": "After the rename, new instances and caches were written back into the old launcher folder instead of the moved one, so they sat apart from the data that had just been carried over. They now follow the new folder.",
+            "zh-CN": "更名后，新建的实例与缓存会被写回旧的启动器目录，而不是迁移后的新目录，导致它们和刚搬过去的数据分开。现在会统一写入新目录。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "launcher-2.2.0",
+      "version": "2.2.0",
+      "publishedAt": "2026-10-23",
+      "title": {
+        "en-US": "SITMC Launcher 2.2.0",
+        "zh-CN": "SITMC 启动器 2.2.0"
+      },
+      "changes": {
+        "changed": [
+          {
+            "en-US": "The launcher is now SITMC Launcher, published by the SIT-Minecraft society: the name, icon, start-up logo and about page all carry the society brand, and the project links point at sitmc.club.",
+            "zh-CN": "启动器已更名为 SITMC 启动器，由上海应用技术大学Minecraft社发布：名称、图标、启动画面与关于页都换成了社团品牌，项目链接指向 sitmc.club。"
+          },
+          {
+            "en-US": "The first start after updating moves your existing instances, settings and accounts to the launcher's new data folder automatically, and removes the previous launcher once the data is safe. Nothing needs to be reinstalled by hand.",
+            "zh-CN": "更新后首次启动会自动把现有的实例、设置与账号迁移到新的数据目录；数据搬运完成后会自动卸载旧版启动器，不需要手动重装。"
+          }
+        ],
+        "removed": [
+          {
+            "en-US": "The launcher no longer registers itself to open .mrpack files, so double-clicking a modpack no longer starts it. Drag a pack onto the launcher or install it from inside instead.",
+            "zh-CN": "启动器不再自动关联 .mrpack 文件，双击整合包不会再启动它。需要安装时请把整合包拖进启动器，或在启动器内选择安装。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "launcher-2.1.1",
+      "version": "2.1.1",
+      "publishedAt": "2026-10-22",
+      "title": {
+        "en-US": "Axolotl Launcher 2.1.1",
+        "zh-CN": "Axolotl 启动器 2.1.1"
+      },
+      "changes": {
+        "changed": [
+          {
+            "en-US": "A friend site instance can now be started and removed on the page that lists it: once installed, the entry shows Play and Remove instead of sending you to the instance list. Play also connects to the server that came with the entry.",
+            "zh-CN": "友社推荐的实例现在可以直接在列表里启动和卸载：安装完成后，这一行会显示「启动」和「移除」，不必再跳到实例列表。点「启动」会直接连接该实例附带的服务器地址。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "launcher-2.1.0",
+      "version": "2.1.0",
+      "publishedAt": "2026-10-22",
+      "title": {
+        "en-US": "Axolotl Launcher 2.1.0",
+        "zh-CN": "Axolotl 启动器 2.1.0"
+      },
+      "changes": {
+        "added": [
+          {
+            "en-US": "Instances that friend societies recommend now have a page of their own, reachable from the second entry in the sidebar: each society is listed with the instances it publishes, their game version, loader and server address, and one click installs one as an ordinary local instance you can delete whenever you like.",
+            "zh-CN": "友社推荐的实例现在有独立页面，入口在侧栏第二项：按社团列出它们发布的实例，含游戏版本、加载器与服务器地址，点一下即可安装成普通的本地实例，随时可以删除。"
+          }
+        ],
+        "fixed": [
+          {
+            "en-US": "A sign-in the account site has already cancelled is renewed before it is used: the launcher asks the site whether the session is still valid, renews it on its own, and only asks you to sign in again when the site refuses to renew it. Starting the game and opening the skins page both do this, so the game no longer launches with a session the server rejects.",
+            "zh-CN": "站点已取消的登录会在使用前自动续期：启动器先向站点确认会话是否仍然有效，能续期就自动续期，只有站点拒绝续期时才请你重新登录。启动游戏和打开皮肤页都会这样做，游戏不会再拿着被服务器拒绝的会话启动。"
+          },
+          {
+            "en-US": "Install failures are no longer repeated: the launcher retried a failed instance on every background refresh, and replayed every past failure on startup. A failed instance is now left alone for a while, one failure no longer stops the others, and only failures from the last half hour are reported.",
+            "zh-CN": "安装失败不再反复出现：此前每次后台刷新都会重试失败的实例，启动时还会把过去的失败重新列出来。现在失败的实例会先搁置一段时间，一个实例失败也不会中断其他实例，且只有最近半小时内的失败才会提示。"
+          },
+          {
+            "en-US": "The instance panel on the home page no longer shows a \"0 of 0\" progress line or a line of red error text; failures are reported through the notification dialog instead.",
+            "zh-CN": "首页的实例面板不再显示「已完成 0/0」的进度条和一行红色错误文字，失败改为在通知弹窗中提示。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "launcher-2.0.9",
+      "version": "2.0.9",
+      "publishedAt": "2026-10-15",
+      "title": {
+        "en-US": "Axolotl Launcher 2.0.9",
+        "zh-CN": "Axolotl 启动器 2.0.9"
+      },
+      "changes": {
+        "fixed": [
+          {
+            "en-US": "Java is downloaded without asking first: the launcher used to offer to postpone the runtime it needs to start the game, and choosing that left the instance unable to launch. The runtime is now installed on its own, with the download shown as progress.",
+            "zh-CN": "Java 不再先询问再下载：此前启动器会询问是否「稍后设置」启动游戏所需的运行时，选了之后实例就无法启动。现在运行时会自动安装，下载进度正常显示。"
+          },
+          {
+            "en-US": "An instance that failed for a missing Java runtime recovers by itself: launching it again installs the runtime instead of reporting the same error, so no manual repair step is needed.",
+            "zh-CN": "因缺少 Java 运行时启动失败的实例可以自行恢复：再次启动会直接安装所需运行时，而不是继续报同样的错，不需要手动修复。"
+          },
+          {
+            "en-US": "Installing an instance no longer waits on its icon: the launcher used to retry a decorative image for a minute and fail the whole install when the host did not answer, so the pack download now starts right away and a missing icon is simply left out.",
+            "zh-CN": "安装实例不再等待图标：此前若图标所在域名不响应，启动器会反复重试约一分钟，甚至让整个安装失败。现在整合包会立刻开始下载，图标拿不到就只当作没有图标。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "launcher-2.0.8",
+      "version": "2.0.8",
+      "publishedAt": "2026-10-15",
+      "title": {
+        "en-US": "Axolotl Launcher 2.0.8",
+        "zh-CN": "Axolotl 启动器 2.0.8"
+      },
+      "changes": {
+        "added": [
+          {
+            "en-US": "The launcher has a Documentation page: the society handbook is shown inside the launcher, with its own page list beside it so you can move between the guide for each server without opening a browser.",
+            "zh-CN": "新增「文档」页：社团文档直接显示在启动器内，左侧列出各篇文档，可以直接在各服务器指南之间切换，不必再打开浏览器。"
+          }
+        ],
+        "fixed": [
+          {
+            "en-US": "Large server instances download properly now: the launcher fetched the whole pack in the background before the instance was even created, with no progress and no way to recover from an interruption. The pack is now downloaded by the launcher downloader itself, so it reports progress, resumes where it stopped when the connection drops, and can be retried.",
+            "zh-CN": "服务端下发的大型实例现在能正常下载了：此前启动器要先在后台把整个整合包下完才创建实例，既没有进度、一旦中断也无法恢复。现在整合包由启动器下载器负责，会显示进度、断线后从断点继续，并且可以重试。"
+          },
+          {
+            "en-US": "Java now always comes from the runtime Mojang publishes for the game: the launcher no longer starts the game with a Java installation found on your computer, so every player runs the same runtime. A version whose runtime is missing downloads it first.",
+            "zh-CN": "Java 现在只使用 Mojang 为游戏发布的运行时：启动器不再用你电脑上已有的 Java 启动游戏，所有玩家使用同一套运行时。缺少对应版本的运行时会先自动下载。"
+          },
+          {
+            "en-US": "Java selection has been removed from the settings, because the launcher only ever uses its own runtime; picking one no longer changed anything. Memory allocation, Java arguments, and the high-performance GPU option stay where they were.",
+            "zh-CN": "设置里已移除 Java 选择项，因为启动器只使用自带运行时，之前选了也不会生效。内存分配、Java 参数与高性能 GPU 选项保持原样。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "launcher-2.0.7",
+      "version": "2.0.7",
+      "publishedAt": "2026-09-30",
+      "title": {
+        "en-US": "Axolotl Launcher 2.0.7",
+        "zh-CN": "Axolotl 启动器 2.0.7"
+      },
+      "changes": {
+        "fixed": [
+          {
+            "en-US": "An expired sign-in no longer leaves the launcher failing at everything: when the account site stops accepting the saved sign-in, the launcher signs that account out and asks the player to sign in again right away, without a restart.",
+            "zh-CN": "登录凭证过期后启动器不再什么都做不了：站点一旦不再接受已保存的登录凭证，启动器会自动登出该账号并立刻请玩家重新登录，无需重启启动器。"
+          },
+          {
+            "en-US": "The sign-in screen says that the saved sign-in expired, and the skins saved for the character stay in place and come back when that character signs in again.",
+            "zh-CN": "登录页会说明是已保存的登录凭证失效；角色已保存的皮肤不会丢失，用同一角色重新登录后依然可用。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "launcher-2.0.6",
+      "version": "2.0.6",
+      "publishedAt": "2026-09-20",
+      "title": {
+        "en-US": "Axolotl Launcher 2.0.6",
+        "zh-CN": "Axolotl 启动器 2.0.6"
+      },
+      "changes": {
+        "fixed": [
+          {
+            "en-US": "Large modpack installs no longer fail and roll back when the download server is busy: a file that has to wait for a free connection now keeps waiting instead of reporting a network error that discarded everything already downloaded.",
+            "zh-CN": "下载服务器繁忙时，大型整合包安装不再失败回滚：需要等待空闲连接的文件会继续等待，不再报网络错误并丢弃已经下载好的内容。"
+          },
+          {
+            "en-US": "One file can no longer take more than half of the connections a server allows, so a single large file no longer starves every other download queued behind it.",
+            "zh-CN": "单个文件不再占用某台服务器允许的一半以上连接，一个大文件不会再让排在它后面的其他下载一直等不到连接。"
+          },
+          {
+            "en-US": "When a server has only a few connections left, a file downloads over a single connection instead of queuing for a parallel batch, so it starts immediately.",
+            "zh-CN": "当某台服务器只剩少量连接时，文件会改为单连接下载，而不是排队等待一批并行连接，因此可以立刻开始。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "launcher-2.0.5",
+      "version": "2.0.5",
+      "publishedAt": "2026-09-19",
+      "title": {
+        "en-US": "Axolotl Launcher 2.0.5",
+        "zh-CN": "Axolotl 启动器 2.0.5"
+      },
+      "changes": {
+        "added": [
+          {
+            "en-US": "The game now joins a server after every launch, not just the first one: the launcher prepares the server entry the game needs before starting, so an instance whose server comes from the society manifest keeps connecting on later launches too.",
+            "zh-CN": "现在每次启动都会自动进入服务器，不再只有第一次生效：启动器会在开始游戏前准备好游戏所需的服务器条目，因此由社团清单下发服务器的实例在后续启动时同样会自动进服。"
+          },
+          {
+            "en-US": "Damaged resource packs are repaired before the game starts: a pack whose file no longer matches the version the modpack installed is downloaded again, so a half-finished download can no longer make the game drop every selected pack.",
+            "zh-CN": "启动前会自动修复损坏的资源包：文件与整合包所装版本不一致的资源包会被重新下载，下载不完整不再导致游戏丢弃全部已选资源包。"
+          },
+          {
+            "en-US": "The skin page now manages the skins on the skin site itself: the closet is listed with your character, so you can switch skins, change the arm model, replace a texture or remove one without leaving the launcher.",
+            "zh-CN": "皮肤页现在直接管理皮肤站上的皮肤：会列出角色当前皮肤与衣柜，可以直接切换皮肤、修改手臂模型、替换贴图或移除，不用离开启动器。"
+          },
+          {
+            "en-US": "The skin page has a button that opens the skin site library in your browser, for browsing skins other players published.",
+            "zh-CN": "皮肤页新增「打开皮肤中心」按钮，可在浏览器里浏览其他玩家发布的皮肤。"
+          }
+        ],
+        "changed": [
+          {
+            "en-US": "Quick play support is now detected from the game version itself, so modern versions (1.20 and newer, including 1.21.x) use the built-in quick play support instead of the older launcher-side method that no longer exists in them.",
+            "zh-CN": "快速进入游戏的判定改为按游戏版本判断，1.20 及以后（含 1.21.x）改用游戏内置的快速进入功能，不再依赖这些版本里已经移除的启动器注入方式。"
+          },
+          {
+            "en-US": "Broken resource packs that cannot be restored are named in a notification, and only those packs are set aside — the packs that still work stay selected.",
+            "zh-CN": "无法修复的损坏资源包会在通知里点名，并且只会移走这些包，仍可正常使用的资源包保持选中。"
+          },
+          {
+            "en-US": "Accounts moved to the top bar and the right sidebar is gone, so pages have the full window width. The skin selector no longer lists the skins the game ships with, only your own.",
+            "zh-CN": "账户切换已移到顶栏，右侧栏整体移除，页面获得完整窗口宽度。皮肤选择器不再列出游戏自带皮肤，只显示你自己的皮肤。"
+          },
+          {
+            "en-US": "The skin list is fetched far less often and changing a skin is followed by a short pause before the next change, and the launcher now says so. This keeps the skin site from answering \"too many requests\" and makes the list load reliably.",
+            "zh-CN": "皮肤列表的读取频率大幅降低，更换皮肤后会短暂等待才能再次更换，并在界面上提示。这样可以避免皮肤站返回「请求过于频繁」，列表也就能稳定加载。"
+          }
+        ],
+        "removed": [
+          {
+            "en-US": "Capes can no longer be changed from the launcher. The 3D preview still shows the cape your character is wearing; change capes on the skin site.",
+            "zh-CN": "启动器内不再提供披风更换。3D 预览仍会显示角色当前披风，需要更换请前往皮肤站。"
+          },
+          {
+            "en-US": "The built-in skin editor entry is gone; the launcher no longer opens a separate skin editor.",
+            "zh-CN": "移除内置皮肤编辑器入口，启动器不再打开独立的皮肤编辑器。"
+          }
+        ],
+        "fixed": [
+          {
+            "en-US": "Saving the server list no longer drops settings the game itself stores in it, such as the accepted code of conduct, and no longer loses a server icon.",
+            "zh-CN": "保存服务器列表时不再丢弃游戏自己写入的设置（例如已确认的行为准则），也不再丢失服务器图标。"
+          },
+          {
+            "en-US": "Changing your skin no longer takes your cape off: the launcher no longer sends the cape slot when it equips a skin.",
+            "zh-CN": "更换皮肤不再把披风一起清掉：装备皮肤时启动器不再提交披风槽位。"
+          },
+          {
+            "en-US": "The same skin is no longer listed twice, so the launcher shows exactly the skins the skin site has.",
+            "zh-CN": "同一款皮肤不再重复出现，启动器里显示的皮肤数量与皮肤站完全一致。"
+          },
+          {
+            "en-US": "Failures from the skin site are explained in your own language — being asked to slow down, a session that expired, a texture the site refused — instead of an HTTP status code.",
+            "zh-CN": "皮肤站的失败原因会用人话说明（操作过于频繁、登录已失效、贴图被拒绝等），不再直接抛出 HTTP 状态码。"
+          },
+          {
+            "en-US": "The skin page no longer sits on a loading animation: a cape that cannot be drawn no longer holds back the skins, and the textures the launcher fetches from the skin site now have a time limit, so a stalled request shows what it has instead of loading forever.",
+            "zh-CN": "皮肤页不再一直停在加载动画上：画不出来的披风不会再把皮肤一起卡住，启动器向皮肤站发起的贴图请求也加了超时，请求卡住时会先显示已经拿到的内容，而不是永远转圈。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "launcher-2.0.4",
+      "version": "2.0.4",
+      "publishedAt": "2026-09-18",
+      "title": {
+        "en-US": "Axolotl Launcher 2.0.4",
+        "zh-CN": "Axolotl 启动器 2.0.4"
+      },
+      "changes": {
+        "changed": [
+          {
+            "en-US": "Download sources are back to the automatic default: the official hosts are tried first and a mirror is used when it is actually healthier, so one slow mirror can no longer drag every download down with it.",
+            "zh-CN": "下载来源恢复为「自动」：官方源优先，镜像只在确实更健康时参与，单个变慢的镜像不会再拖慢全部下载。"
+          }
+        ],
+        "fixed": [
+          {
+            "en-US": "Fixed downloads that crawled and then failed with a resource-wait timeout: a file no longer spends the whole wait timeout on a download path whose slots are busy, so instance installs and game downloads keep going.",
+            "zh-CN": "修复了下载极慢、随后报「等待下载资源超时」而失败的问题：某个下载通道没有空闲额度时不再为一个文件白等到超时，实例安装与游戏下载可以继续。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "launcher-2.0.3",
+      "version": "2.0.3",
+      "publishedAt": "2026-09-18",
+      "title": {
+        "en-US": "Axolotl Launcher 2.0.3",
+        "zh-CN": "Axolotl 启动器 2.0.3"
+      },
+      "changes": {
+        "changed": [
+          {
+            "en-US": "Nothing is downloaded before you sign in: the instances the server requires, and the game files they need, stay untouched until the sign-in completes — which starts the download.",
+            "zh-CN": "未登录前不再下载任何内容：服务端强制下发的实例及其所需的游戏文件都保持不动，登录完成后立即开始下载。"
+          }
+        ],
+        "fixed": [
+          {
+            "en-US": "Downloads no longer fail with a timeout while several transfers are running at once: the launcher falls back to its other download path instead of aborting the file, so instance installs and game downloads finish again.",
+            "zh-CN": "修复了同时下载多个文件时出现的「等待下载额度超时」错误：启动器会改用另一条下载通道继续，而不是中断整个文件，实例安装与游戏下载恢复正常。"
+          },
+          {
+            "en-US": "An instance created from a modpack no longer starts out as a 1.19.4 vanilla instance: the pack's own game version and loader are used from the start, so a failed install cannot leave a wrong instance behind.",
+            "zh-CN": "从整合包创建实例时不再先落成 1.19.4 原版实例：直接采用整合包声明的游戏版本与加载器，安装失败也不会再留下版本错误的实例。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "launcher-2.0.2",
+      "version": "2.0.2",
+      "publishedAt": "2026-09-18",
+      "title": {
+        "en-US": "Axolotl Launcher 2.0.2",
+        "zh-CN": "Axolotl 启动器 2.0.2"
+      },
+      "changes": {
+        "added": [
+          {
+            "en-US": "Game instances can be sent to the desktop as shortcuts, and each shortcut can use its own icon.",
+            "zh-CN": "游戏实例可以发送到桌面创建快捷方式，并且可以为每条快捷方式单独设置图标。"
+          },
+          {
+            "en-US": "Added an option to ignore invalid SSL certificates, for networks that break certificate validation.",
+            "zh-CN": "新增「忽略 SSL 错误」选项，适用于证书校验被干扰的网络环境。"
+          }
+        ],
+        "fixed": [
+          {
+            "en-US": "The full-screen launcher update notice no longer claims no update is available while the update is already downloading in the background.",
+            "zh-CN": "全屏的启动器更新提示不再在更新已经开始后台下载时误报「暂时获取不到可用更新」。"
+          },
+          {
+            "en-US": "Updates published by the society service are now offered even when the service omits the release timestamp.",
+            "zh-CN": "社团更新服务未提供发布时间时，启动器仍会正常推送该更新。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "launcher-2.0.1",
+      "version": "2.0.1",
+      "publishedAt": "2026-09-18",
+      "title": {
+        "en-US": "Axolotl Launcher 2.0.1",
+        "zh-CN": "Axolotl 启动器 2.0.1"
+      },
+      "changes": {
+        "added": [
+          {
+            "en-US": "The launcher now updates itself: it checks the society update service, verifies the signature, installs the new version in the background and restarts.",
+            "zh-CN": "启动器现在会自动更新：向社团更新服务检查新版本、校验签名后在后台自动安装并重启，玩家不再需要手动下载安装包。"
+          }
+        ],
+        "changed": [
+          {
+            "en-US": "Minecraft metadata, game files, mod loaders and Java now default to the mainland mirror, with the official hosts kept as a fallback.",
+            "zh-CN": "Minecraft 元数据、游戏文件、模组加载器与 Java 的默认下载来源改为「优先 OpenBMCLAPI」，官方源保留为后备。"
+          },
+          {
+            "en-US": "The instance panel on Home dropped its explanatory line, so the list starts higher up.",
+            "zh-CN": "首页实例面板去掉了一行说明文字，列表位置更靠上。"
+          }
+        ]
+      }
+    },
+    {
+      "id": "launcher-2.0.0",
+      "version": "2.0.0",
+      "publishedAt": "2026-09-18",
+      "title": {
+        "en-US": "Axolotl Launcher 2.0.0 · SIT-Minecraft",
+        "zh-CN": "Axolotl 启动器 2.0.0 · SIT-Minecraft"
+      },
+      "changes": {
+        "added": [
+          {
+            "en-US": "Sign in with a SIT-Minecraft account, either through the browser authorization page or with the device code, and switch between characters from the account menu.",
+            "zh-CN": "支持使用 SIT-Minecraft 账户登录（浏览器授权或设备码），并可在账户菜单中切换角色。"
+          },
+          {
+            "en-US": "Game instances are published by the SIT-Minecraft server: required ones are downloaded and updated automatically, on-demand ones are downloaded when you start them.",
+            "zh-CN": "游戏实例由 SIT-Minecraft 服务端统一下发：强制下发的实例会自动下载并保持更新，按需下载的实例在你点击开始游戏时下载。"
+          },
+          {
+            "en-US": "New map page for the PixelSIT and Survival Satellite maps.",
+            "zh-CN": "新增地图页，可查看像素生存与生存卫星地图。"
+          },
+          {
+            "en-US": "New \"Latest announcement\" card on Home showing the newest society announcement.",
+            "zh-CN": "首页新增「最新公告」卡片，显示社团发布的最新公告。"
+          },
+          {
+            "en-US": "Added a play guide entry that opens the society guide.",
+            "zh-CN": "新增游玩指南入口，直达社团指南。"
+          }
+        ],
+        "changed": [
+          {
+            "en-US": "Home was redesigned: the right sidebar is gone, the dashboard is made of widgets you can rearrange, and the account with its characters moved into the top bar.",
+            "zh-CN": "主页改版：移除右侧栏，主页改为可自由排列的小组件，账户与角色移到顶栏。"
+          },
+          {
+            "en-US": "The account menu is now a flat list, so switching characters takes fewer clicks.",
+            "zh-CN": "账户菜单改为平铺列表，切换角色更直接。"
+          },
+          {
+            "en-US": "Settings were trimmed: only Simplified Chinese and English remain, and unused pages were dropped.",
+            "zh-CN": "设置页精简：语言只保留简体中文与英语，并移除无用页面。"
+          }
+        ],
+        "removed": [
+          {
+            "en-US": "Removed features unrelated to the society, including AI features, crash-log sharing with AI analysis, Modrinth accounts and online content, and the hidden name tag option.",
+            "zh-CN": "移除与社团无关的功能，包括 AI 功能、日志分享与 AI 分析、Modrinth 账户与在线内容、隐藏名牌等。"
+          },
+          {
+            "en-US": "Instances are no longer created inside the launcher, because the server publishes them.",
+            "zh-CN": "启动器内不再提供创建实例入口，实例由服务端下发。"
+          }
+        ],
+        "fixed": [
+          {
+            "en-US": "Fixed the About page in settings never finishing its loading state.",
+            "zh-CN": "修复设置中「关于」页一直加载不出来的问题。"
+          },
+          {
+            "en-US": "Fixed instances removed from this computer still asking to be downloaded, and being downloadable again afterwards.",
+            "zh-CN": "修复从本机删除实例后仍提示需要下载的问题，删除后依然可以重新下载。"
+          },
+          {
+            "en-US": "Fixed the interface occasionally becoming completely unresponsive.",
+            "zh-CN": "修复界面偶尔整体无法点击的问题。"
+          },
+          {
+            "en-US": "Fixed the map page capturing the pointer and leaving the rest of the launcher unusable.",
+            "zh-CN": "修复地图页抢占鼠标、导致其他按钮无法操作的问题。"
+          }
+        ]
+      }
+    },
     {
       "id": "launcher-1.9.7-beta.1",
       "version": "1.9.7-beta.1",
