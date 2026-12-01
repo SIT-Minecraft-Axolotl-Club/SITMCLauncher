@@ -78,15 +78,14 @@ jobs:
     name: Build (${{ matrix.name }})
     needs: preflight
     strategy:
-      fail-fast: true
+      # One platform failing must not cancel the others: each build already
+      # costs tens of minutes, and the release can still ship a platform set.
+      fail-fast: false
       max-parallel: 4
       matrix:
         include:
           - name: Linux x64
             runner: ubuntu-24.04
-            args: --config tauri-release.conf.json --config tauri-updater.conf.json
-          - name: Linux arm64
-            runner: ubuntu-24.04-arm
             args: --config tauri-release.conf.json --config tauri-updater.conf.json
           - name: Windows x64
             runner: windows-2025

@@ -22,10 +22,6 @@ const targets = [
 		assetSuffix: '_universal.app.tar.gz',
 	},
 	{
-		platforms: ['linux-aarch64'],
-		assetSuffix: '_aarch64.AppImage.tar.gz',
-	},
-	{
 		platforms: ['linux-x86_64'],
 		assetSuffix: '_amd64.AppImage.tar.gz',
 	},
