@@ -5,7 +5,8 @@
 
   <p>
     <a href="https://www.sitmc.club">官方网站</a> ｜
-    <a href="https://cloud.sitmc.club/s/7kaFe">下载启动器</a> ｜
+    <a href="https://github.com/SIT-Minecraft-Axolotl-Club/SITMCLauncher/releases">下载 / 历史版本</a> ｜
+    <a href="https://cloud.sitmc.club/s/7kaFe">云盘镜像</a> ｜
     <a href="https://skin.sitmc.club">用户中心</a> ｜
     <a href="https://www.sitmc.club/guide">游玩指南</a> ｜
     <a href="https://qm.qq.com/q/YTb3tqvyYE">加入交流群</a>
@@ -16,11 +17,23 @@
 
 **SITMC 启动器**（SITMCL）是社团基于开源项目 [Modrinth App](https://github.com/modrinth/code) 二次开发的 Minecraft Java 版启动器，免费、开源、无广告。登录社团账号后，首页会显示社团发布的服务器实例。按需实例由玩家选择下载，启动器会同步已安装实例的版本。
 
-目前只提供 **Windows 10 / 11（x64）** 版本。
+提供 **Windows 10 / 11（x64）**、**Linux（x64）** 与 **macOS（Universal，Apple Silicon + Intel）** 版本，其中 Windows 是社团主要支持与验证的平台。
+
+每个版本都提供多种安装包，按需选择：
+
+| 安装包                                                   | 用途                                 |
+| -------------------------------------------------------- | ------------------------------------ |
+| `SITMC_Launcher_<版本>_x64_modern-setup.exe`             | Windows 社团自定义安装界面，**推荐** |
+| `SITMC_Launcher_<版本>_x64_nsis-setup.exe`               | Windows 系统原生安装向导             |
+| `SITMC_Launcher_<版本>_x64_no-install.zip`               | Windows 免安装，解压后直接运行       |
+| `SITMC.Launcher_<版本>_universal.dmg`                    | macOS 安装镜像                       |
+| `SITMC.Launcher_<版本>_amd64.AppImage` / `.deb` / `.rpm` | Linux 三种打包                       |
+
+安装包旁都带同名 `.sig` 签名文件，启动器的自动更新会校验它；手动下载安装时不需要处理。
 
 ## 快速开始
 
-1. **下载**：[点此下载 SITMC 启动器](https://cloud.sitmc.club/s/7kaFe)
+1. **下载**：[GitHub Releases](https://github.com/SIT-Minecraft-Axolotl-Club/SITMCLauncher/releases) 提供各平台安装包与历史版本；国内访问慢可以走[云盘镜像](https://cloud.sitmc.club/s/7kaFe)（只放最新版）。
 2. **安装**：双击运行安装包。Windows Defender 可能提示「已保护你的电脑」，点「更多信息」→「仍要运行」即可。
 3. **登录**：启动后点「使用 SIT-Minecraft 账户登录」，浏览器会打开授权页面。校内同学可直接用 **Eduroam**（学号 + 信息门户 OA 密码）登录。
 4. **创建角色**：首次登录会提示创建角色，这里填的就是你的游戏 ID（英文、数字、下划线）。
@@ -31,15 +44,15 @@
 
 ## 关于这个项目
 
-- 仓库：[SIT-Minecraft-Axolotl-Club/Axolotl](https://github.com/SIT-Minecraft-Axolotl-Club/Axolotl)
+- 仓库：[SIT-Minecraft-Axolotl-Club/SITMCLauncher](https://github.com/SIT-Minecraft-Axolotl-Club/SITMCLauncher)（旧仓库名 `Axolotl` 会自动重定向）
 - 上游项目：[Modrinth App](https://github.com/modrinth/code)、[Axolotl Launcher](https://github.com/Mystic-Stars/Axolotl)
 - 许可：[GPL-3.0](COPYING.md)
-- 反馈问题：欢迎到[交流群 623697015](https://qm.qq.com/q/YTb3tqvyYE)反馈，或提交 [Issue](https://github.com/SIT-Minecraft-Axolotl-Club/Axolotl/issues)
+- 反馈问题：欢迎到[交流群 623697015](https://qm.qq.com/q/YTb3tqvyYE)反馈，或提交 [Issue](https://github.com/SIT-Minecraft-Axolotl-Club/SITMCLauncher/issues)
 - 参与开发：本地开发环境与打包发布流程见 [CONTRIBUTING.md](CONTRIBUTING.md)；社区行为规范见 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 
 ## 相关链接
 
-- 社团站点：[www.sitmc.club](https://www.sitmc.club) 
+- 社团站点：[www.sitmc.club](https://www.sitmc.club)
 
 ---
 
