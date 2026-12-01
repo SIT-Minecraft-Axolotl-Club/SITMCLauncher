@@ -119,14 +119,15 @@ jobs:
         uses: dtolnay/rust-toolchain@4be7066ada62dd38de10e7b70166bc74ed198c30 # stable
 
       # Restores a warm dependency cache. Release uses fat LTO while PR CI
-      # builds with LTO off, so this job keeps its own shared-key suffix and
-      # only restores: writing here would strand entries no later release
-      # could read (tags cannot share caches with each other).
+      # builds with LTO off, so this job keeps its own shared-key suffix.
+      # Saving is enabled on purpose: a tag cannot share a cache with another
+      # tag, but re-running this tag after a transient failure can reuse one.
       - name: Cache Rust dependencies
         uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2.9.2
         with:
           shared-key: axolotl-rust-deps-release
-          save-if: false
+          save-if: true
+          cache-on-failure: true
 
       - name: Require full LTO for published binaries
         shell: bash
