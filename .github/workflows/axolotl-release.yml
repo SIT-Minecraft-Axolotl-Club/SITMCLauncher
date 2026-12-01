@@ -289,17 +289,6 @@ jobs:
           fi
           gh api "repos/${GITHUB_REPOSITORY}/releases/${release_id}" > release-check/release.json
 
-      - name: Generate update manifest
-        run: node scripts/axolotl/create-update-manifest.mjs release-check/release.json release-check/signatures "${GITHUB_REF_NAME}" release-check/latest.json
-
-      - name: Verify update manifest
-        run: node scripts/axolotl/verify-update-manifest.mjs release-check/latest.json "${GITHUB_REF_NAME}"
-
-      - name: Upload update manifest
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release upload "${GITHUB_REF_NAME}" release-check/latest.json --clobber
-
       - name: Publish release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -324,6 +313,21 @@ jobs:
             exit 1
           fi
           gh api "repos/${GITHUB_REPOSITORY}/releases/${release_id}" > release-check/release.json
+
+      # The manifest has to be built from the published release. While the
+      # release is still a draft, `browser_download_url` points at an
+      # `untagged-<hash>` path that 404s once the release goes live, and the
+      # updater would fail to download every asset listed there.
+      - name: Generate update manifest
+        run: node scripts/axolotl/create-update-manifest.mjs release-check/release.json release-check/signatures "${GITHUB_REF_NAME}" release-check/latest.json
+
+      - name: Verify update manifest
+        run: node scripts/axolotl/verify-update-manifest.mjs release-check/latest.json "${GITHUB_REF_NAME}"
+
+      - name: Upload update manifest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${GITHUB_REF_NAME}" release-check/latest.json --clobber
 
       - name: Build Update Server artifact catalog
         run: |
