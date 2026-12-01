@@ -206,9 +206,19 @@ jobs:
             $modernSignaturePath = "$modernPath.sig"
             Copy-Item -Force $modernSignature $modernSignaturePath
             gh release upload "${{ github.ref_name }}" $modernSignaturePath --clobber
-            gh release delete-asset "${{ github.ref_name }}" "$($modernInstallers[0].Name).sig" --yes
           }
-          gh release delete-asset "${{ github.ref_name }}" $modernInstallers[0].Name --yes
+
+          # tauri-action uploads `SITMC Launcher.exe` as `SITMC.Launcher.exe`, so
+          # deleting the local file name never matched. Drop the original
+          # installer and its signature by name, keeping the updater archive.
+          $staleAssets = gh release view "${{ github.ref_name }}" --json assets --jq '.assets[].name' |
+            Where-Object { $_ -match '_x64-setup\.exe(\.sig)?$' }
+          foreach ($staleAsset in $staleAssets) {
+            gh release delete-asset "${{ github.ref_name }}" $staleAsset --yes
+            if ($LASTEXITCODE -ne 0) {
+              throw "Could not remove the superseded asset $staleAsset"
+            }
+          }
 
           pnpm --filter @modrinth/app tauri build --config tauri-release.conf.json --config tauri-native.conf.json
 

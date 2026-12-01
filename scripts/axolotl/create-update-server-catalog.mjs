@@ -11,7 +11,8 @@ if (!releasePath || !tag || !outputPath) {
 
 const version = tag.replace(/^v/, '')
 const release = JSON.parse(fs.readFileSync(releasePath, 'utf8'))
-if (!Array.isArray(release.assets)) throw new Error('Release metadata does not contain an assets array')
+if (!Array.isArray(release.assets))
+	throw new Error('Release metadata does not contain an assets array')
 
 function updaterTargets(filename) {
 	if (filename.endsWith('_universal.app.tar.gz')) return ['darwin-aarch64', 'darwin-x86_64']
@@ -36,7 +37,7 @@ function describe(filename) {
 	if (filename.endsWith('_x64-setup.exe')) {
 		return { kind: 'installer', platform: 'windows', targetPlatforms: [], variant: 'legacy' }
 	}
-	if (filename.endsWith('_x64_portable.zip')) {
+	if (filename.endsWith('_x64_portable.zip') || filename.endsWith('_x64_no-install.zip')) {
 		return { kind: 'portable', platform: 'windows', targetPlatforms: [], variant: 'portable' }
 	}
 	if (filename.endsWith('.dmg')) {
@@ -96,7 +97,8 @@ for (const artifact of assets.filter((candidate) => candidate.kind === 'signatur
 
 for (const artifact of primaryArtifacts) {
 	const signature = assets.find(
-		(candidate) => candidate.kind === 'signature' && candidate.filename === `${artifact.filename}.sig`,
+		(candidate) =>
+			candidate.kind === 'signature' && candidate.filename === `${artifact.filename}.sig`,
 	)
 	artifact.signatureFilename = signature?.filename ?? null
 	if (artifact.kind === 'updater' && !signature) {
